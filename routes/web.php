@@ -1,7 +1,9 @@
 <?php
 
+use App\Http\Controllers\ProductsController;
 use App\Http\Controllers\MahasiswaController;
 use Illuminate\Support\Facades\Route;
+
 
 Route::get('/', function () {
 return view('welcome');
@@ -64,3 +66,12 @@ Route::get('/mahasiswa/{nim}', [MahasiswaController::class, 'detail'])
 
 Route::get('/mahasiswa', [MahasiswaController::class, 'daftar'])
     ->name('mahasiswa.daftar');
+
+Route::get('/products', [ProductsController::class, 'index']);
+
+Route::get ('/products/{id}', 
+    function ($id) {
+        return 'Produk #' . $id;
+    });
+
+Route::get('/products/{id}', [ProductsController::class, 'show']);
