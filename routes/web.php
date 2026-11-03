@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\ProductsController;
 use App\Http\Controllers\MahasiswaController;
+use App\Http\Controllers\JurusanController;
 use Illuminate\Support\Facades\Route;
 
 
@@ -75,3 +76,7 @@ Route::get ('/products/{id}',
     });
 
 Route::get('/products/{id}', [ProductsController::class, 'show']);
+
+Route::get('/jurusan', [JurusanController::class, 'index']);
+
+Route::get('/jurusan/{id}', [JurusanController::class, 'show']);
