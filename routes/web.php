@@ -1,9 +1,9 @@
-
 <?php
 
 use App\Http\Controllers\ProductsController;
 use App\Http\Controllers\MahasiswaController;
 use App\Http\Controllers\JurusanController;
+use App\Http\Controllers\MatakuliahController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -80,3 +80,17 @@ Route::get('/jurusan/{id}', [JurusanController::class, 'show'])
 Route::fallback(function () {
     return response('Halaman tidak ditemukan (kustom).', 404);
 });
+
+// Route Matakuliah
+Route::get('/matakuliah/create', [MatakuliahController::class, 'create'])
+    ->name('matakuliah.create');
+
+Route::post('/matakuliah', [MatakuliahController::class, 'store'])
+    ->name('matakuliah.store');
+
+Route::get('/matakuliah', [MatakuliahController::class, 'index'])
+    ->name('matakuliah.index');
+
+Route::get('/matakuliah/{id}', [MatakuliahController::class, 'show'])
+    ->whereNumber('id')
+    ->name('matakuliah.show');
