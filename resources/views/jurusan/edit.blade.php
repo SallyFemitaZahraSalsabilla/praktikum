@@ -13,9 +13,14 @@
             display: inline-block;
             width: 140px;
         }
+
+        input, select, textarea {
+            padding: 5px;
+        }
     </style>
 </head>
 <body>
+
     <h1>Ubah Data Jurusan</h1>
 
     <form action="{{ route('jurusan.update', $jurusan->id) }}" method="POST">
@@ -42,9 +47,47 @@
             @enderror
         </div>
 
+        <div class="form-group">
+            <label>Jenjang</label>
+            <select name="jenjang">
+                <option value="">-- Pilih Jenjang --</option>
+                <option value="S1" {{ old('jenjang', $jurusan->jenjang) == 'S1' ? 'selected' : '' }}>S1</option>
+                <option value="S2" {{ old('jenjang', $jurusan->jenjang) == 'S2' ? 'selected' : '' }}>S2</option>
+                <option value="S3" {{ old('jenjang', $jurusan->jenjang) == 'S3' ? 'selected' : '' }}>S3</option>
+            </select>
+
+            @error('jenjang')
+                <p>{{ $message }}</p>
+            @enderror
+        </div>
+
+        <div class="form-group">
+            <label>Akreditasi</label>
+            <select name="akreditasi">
+                <option value="">-- Pilih Akreditasi --</option>
+                <option value="Unggul" {{ old('akreditasi', $jurusan->akreditasi) == 'Unggul' ? 'selected' : '' }}>Unggul</option>
+                <option value="Terakreditasi" {{ old('akreditasi', $jurusan->akreditasi) == 'Terakreditasi' ? 'selected' : '' }}>Terakreditasi</option>
+            </select>
+
+            @error('akreditasi')
+                <p>{{ $message }}</p>
+            @enderror
+        </div>
+
+        <div class="form-group">
+            <label>Keterangan</label>
+            <textarea name="keterangan" rows="4" cols="30">{{ old('keterangan', $jurusan->keterangan) }}</textarea>
+
+            @error('keterangan')
+                <p>{{ $message }}</p>
+            @enderror
+        </div>
+
         <button type="submit">Simpan Perubahan</button>
 
         <a href="{{ route('jurusan.index') }}">Batal</a>
+
     </form>
+
 </body>
 </html>

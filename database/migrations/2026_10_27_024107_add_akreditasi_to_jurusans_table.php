@@ -10,13 +10,13 @@ return new class extends Migration
     { 
     Schema::table('jurusans', function (Blueprint $table) { 
     $table->string('akreditasi', 2)->nullable()->after('nama'); 
-    }); 
+        }); 
     }
 
     public function down(): void 
     { 
     Schema::table('jurusans', function (Blueprint $table) { 
     $table->dropColumn('akreditasi'); 
-    }); 
+        }); 
     } 
 };
