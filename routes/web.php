@@ -77,30 +77,8 @@ Route::post('/jurusan', [JurusanController::class, 'store'])
 Route::get('/jurusan/{id}', [JurusanController::class, 'show'])
     ->name('jurusan.show');
 
-// Fallback
-Route::fallback(function () {
-    return response('Halaman tidak ditemukan (kustom).', 404);
-});
+Route::get('/jurusan/{id}/edit', [JurusanController::class, 'edit'])
+    ->name('jurusan.edit');
 
-// Route Matakuliah
-Route::get('/matakuliah/create', [MatakuliahController::class, 'create'])
-    ->name('matakuliah.create');
-
-Route::post('/matakuliah', [MatakuliahController::class, 'store'])
-    ->name('matakuliah.store');
-
-Route::get('/matakuliah', [MatakuliahController::class, 'index'])
-    ->name('matakuliah.index');
-
-Route::get('/matakuliah/{id}', [MatakuliahController::class, 'show'])
-    ->whereNumber('id')
-    ->name('matakuliah.show');
-
-Route::get('/buku', [BukuController::class, 'index'])
-    ->name('buku.index');
-
-Route::get('/buku/create', [BukuController::class, 'create'])
-    ->name('buku.create');
-
-Route::post('/buku', [BukuController::class, 'store'])
-    ->name('buku.store');
+Route::put('/jurusan/{id}', [JurusanController::class, 'update'])
+    ->name('jurusan.update');

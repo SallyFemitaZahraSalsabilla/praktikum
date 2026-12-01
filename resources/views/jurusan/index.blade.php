@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -22,6 +21,7 @@
                 <th>Nama Jurusan</th>
                 <th>Dibuat</th>
                 <th>Detail</th>
+                <th>Aksi</th>
             </tr>
         </thead>
 
@@ -37,10 +37,16 @@
                             Detail
                         </a>
                     </td>
+
+                    <td>
+                        <a href="{{ route('jurusan.edit',$jurusan->id) }}">
+                            Ubah
+                        </a>
+                    </td>
                 </tr>
             @empty
                 <tr>
-                    <td colspan="5">Belum ada data jurusan.</td>
+                    <td colspan="6">Belum ada data jurusan.</td>
                 </tr>
             @endforelse
         </tbody>
