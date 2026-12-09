@@ -10,9 +10,7 @@ return new class extends Migration
     {
         Schema::create('buku', function (Blueprint $table) {
             $table->id();
-            $table->string('kode_buku')->unique();
-            $table->string('judul_buku');
-            $table->string('kategori');
+            $table->string('judul');
             $table->timestamps();
         });
     }

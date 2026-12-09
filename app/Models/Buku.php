@@ -3,14 +3,16 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use App\Models\Peminjaman;
 
 class Buku extends Model
 {
     protected $table = 'buku';
 
-    protected $fillable = [
-        'kode_buku',
-        'judul_buku',
-        'kategori',
-    ];
+    protected $fillable = ['judul'];
+
+    public function peminjaman()
+    {
+        return $this->hasMany(Peminjaman::class);
+    }
 }
