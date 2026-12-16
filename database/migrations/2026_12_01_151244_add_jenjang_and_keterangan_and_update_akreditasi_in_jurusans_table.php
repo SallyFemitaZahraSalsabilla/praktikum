@@ -1,3 +1,4 @@
+
 <?php
 
 use Illuminate\Database\Migrations\Migration;
@@ -8,7 +9,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::table('jurusan', function (Blueprint $table) {
+        Schema::table('jurusans', function (Blueprint $table) {
             $table->string('jenjang', 20)->nullable()->after('nama');
 
             $table->string('akreditasi', 20)->nullable()->change();
@@ -19,7 +20,7 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::table('jurusan', function (Blueprint $table) {
+        Schema::table('jurusans', function (Blueprint $table) {
             $table->dropColumn(['jenjang', 'keterangan']);
 
             $table->string('akreditasi', 2)->nullable()->change();
